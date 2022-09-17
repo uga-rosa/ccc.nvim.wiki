@@ -21,7 +21,7 @@ function RgbHslCmykInput.format(n, i)
         n = n * 100
     elseif i >= 7 then
         -- CMYK
-        return ("%5.1f%%"):format(n * 100)
+        return ("%5.1f%%"):format(math.floor(n * 200) / 2)
     end
     return ("%6d"):format(n)
 end
