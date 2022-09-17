@@ -6,18 +6,24 @@ local convert = require("ccc.utils.convert")
 
 local RgbHslCmykInput = setmetatable({
     name = "RGB/HSL/CMYK",
-    max = { 255, 255, 255, 360, 100, 100, 1, 1, 1, 1 },
+    max = { 1, 1, 1, 360, 1, 1, 1, 1, 1, 1 },
     min = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-    delta = { 1, 1, 1, 1, 1, 1, 0.005, 0.005, 0.005, 0.005 },
+    delta = { 1 / 255, 1 / 255, 1 / 255, 1, 0.01, 0.01, 0.005, 0.005, 0.005, 0.005 },
     bar_name = { "R", "G", "B", "H", "S", "L", "C", "M", "Y", "K" },
 }, { __index = ColorInput })
 
-function RgbHslCmykInput.format(n)
-    if n < 1 then
+function RgbHslCmykInput.format(n, i)
+    if i <= 3 then
+        -- RGB
+        n = n * 255
+    elseif i == 5 or i == 6 then
+        -- S or L of HSL
+        n = n * 100
+    elseif i >= 7 then
+        -- CMYK
         return ("%5.1f%%"):format(n * 100)
-    else
-        return ("%6d"):format(n)
     end
+    return ("%6d"):format(n)
 end
 
 function RgbHslCmykInput.from_rgb(RGB)
