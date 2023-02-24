@@ -16,16 +16,14 @@ function RgbHslCmykInput.format(n, i)
     if i <= 3 then
         -- RGB
         n = n * 255
-    elseif i == 4 then
-        -- H of HSL
-        return ("%6d"):format(n)
-    elseif i <= 6 then
+    elseif i == 5 or i == 6 then
         -- S or L of HSL
         n = n * 100
-    else
+    elseif i >= 7 then
         -- CMYK
         return ("%5.1f%%"):format(math.floor(n * 200) / 2)
     end
+    return ("%6d"):format(n)
 end
 
 function RgbHslCmykInput.from_rgb(RGB)
